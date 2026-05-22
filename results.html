@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Job Matching Results</title>
+    <link rel="stylesheet" href="popup.css">
+    <style>
+        body {
+            width: 600px;
+            padding: 0;
+            margin: 0;
+        }
+        .draggable-header {
+            background: #0a66c2;
+            color: white;
+            padding: 12px 20px;
+            cursor: move;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-weight: 600;
+            user-select: none;
+            border-bottom: 2px solid #084399;
+            transition: background 0.2s;
+        }
+        .draggable-header:hover {
+            background: #084399;
+        }
+        .close-btn {
+            background: none;
+            border: none;
+            color: white;
+            font-size: 24px;
+            cursor: pointer;
+            padding: 0;
+            width: 30px;
+            height: 30px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .close-btn:hover {
+            background: rgba(0,0,0,0.2);
+            border-radius: 4px;
+        }
+        .content {
+            padding: 20px;
+            max-height: 600px;
+            overflow-y: auto;
+        }
+        .drag-hint {
+            background: #f0f8ff;
+            border-left: 4px solid #0a66c2;
+            padding: 8px 12px;
+            margin: 0 0 15px 0;
+            border-radius: 3px;
+            font-size: 11px;
+            color: #0a66c2;
+        }
+    </style>
+</head>
+<body>
+    <div class="draggable-header">
+        <span>Job Matching Results</span>
+        <button class="close-btn" id="closeBtn" aria-label="Close">&times;</button>
+    </div>
+
+    <div class="content" id="resultsContent">
+        <div id="loadingScreen">
+            <p>Analyzing job description...</p>
+            <div class="spinner"></div>
+            <p style="font-size: 11px; color: #999; margin-top: 15px;">Extracting skills and experience requirements</p>
+        </div>
+
+        <div id="resultsScreen" class="hidden">
+            <div class="drag-hint">Drag the header to move this window anywhere</div>
+            <h3>Matching Results</h3>
+
+            <div class="result-item">
+                <div class="result-label">Overall Match</div>
+                <div class="result-value">
+                    <span class="percentage" id="overallPercentage">-</span>
+                    <div class="progress-bar">
+                        <div class="progress-fill" id="overallProgressFill"></div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="result-item">
+                <div class="result-label">Skills Match</div>
+                <div class="result-value">
+                    <span class="percentage" id="skillsPercentage">-</span>
+                    <div class="progress-bar">
+                        <div class="progress-fill" id="skillsProgressFill"></div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="result-item">
+                <div class="result-label">Experience Match</div>
+                <div class="result-value">
+                    <span id="experienceMatch">-</span>
+                </div>
+            </div>
+
+            <div class="matched-skills">
+                <h4>Matched Skills:</h4>
+                <div id="matchedSkillsList" class="skills-list"></div>
+            </div>
+
+            <div class="missing-skills">
+                <h4>Missing Skills (in Job Description):</h4>
+                <div id="missingSkillsList" class="skills-list"></div>
+            </div>
+        </div>
+
+        <div id="errorScreen" class="hidden">
+            <p id="errorMessage"></p>
+        </div>
+    </div>
+
+    <script src="results.js"></script>
+</body>
+</html>
